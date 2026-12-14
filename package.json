@@ -1,0 +1,61 @@
+{
+  "name": "dsh-1c-xml-specs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Спецификации XML-форматов выгрузки 1С:Предприятие 8.3 как встроенный навык DSH: 15 справочников — конфигурация, объекты метаданных, формы, МXL, СКД, роли, подсистемы, расширения, XDTO, EPF/ERF, состояние поддержки, CLI конфигуратора",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "check:svg": "node scripts/check-svg.mjs",
+    "test": "node scripts/test.mjs",
+    "release": "npm run check && npm run check:svg && npm run test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skill",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".gitattributes",
+    "scripts/check.mjs",
+    "scripts/check-svg.mjs",
+    "scripts/test.mjs"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "1c",
+    "1c-enterprise",
+    "xml",
+    "specification",
+    "metadata",
+    "конфигурация",
+    "расширение"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

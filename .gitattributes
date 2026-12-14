@@ -1,0 +1,36 @@
+# Окончания строк зафиксированы как LF.
+#
+# Без этого файла поведение зависит от личной настройки `core.autocrlf`: на
+# Windows с `core.autocrlf=true` Git отдаёт файлы с CRLF, и каждый клон
+# получает свой вариант рабочих файлов. Для этого пакета это не косметика —
+# от него зависит то, что читает хост DSH:
+#
+#   * `cordis.patch.yml` разбирается YAML-парсером;
+#   * `locale/*.json` и `package.json` — JSON;
+#   * `skill/**/SKILL.md` разбирается собственным парсером frontmatter в
+#     `lib/index.js`, который допускает `\r` только как хвост строки.
+#
+# `text eol=lf` означает: хранить в репозитории LF и выдавать LF при checkout,
+# что бы ни было в `core.autocrlf`.
+
+* text=auto eol=lf
+
+# Явно текстовые — чтобы `text=auto` не зависел от эвристики по содержимому.
+*.md       text eol=lf
+*.json     text eol=lf
+*.mjs      text eol=lf
+*.js       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.svg      text eol=lf
+LICENSE    text eol=lf
+.gitignore text eol=lf
+
+# Бинарные файлы: не трогать и не пытаться нормализовать.
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.webp     binary
+*.gif      binary
+*.jar      binary
+*.zstd     binary

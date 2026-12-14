@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="Дерево XML-выгрузки 1С и справочники по формату">
+  <rect width="880" height="360" fill="#eef4fc"/>
+
+  <!-- Левая панель: дерево выгрузки -->
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1d3b5c">XML-выгрузка конфигурации</text>
+  <g font-family="Consolas, monospace" font-size="14" fill="#2b4a6b">
+    <text x="40" y="84">Configuration.xml</text>
+    <text x="40" y="108">ConfigDumpInfo.xml</text>
+    <text x="40" y="132">Catalogs/Склады.xml</text>
+    <text x="40" y="156">Documents/Заказ.xml</text>
+    <text x="40" y="180">Reports/Отчёт.xml</text>
+    <text x="40" y="204">Roles/Менеджер/Ext/Rights.xml</text>
+    <text x="40" y="228">Subsystems/Продажи.xml</text>
+    <text x="40" y="252">Ext/ParentConfigurations.bin</text>
+  </g>
+  <rect x="32" y="62" width="330" height="212" rx="10" fill="none" stroke="#9dbbd8" stroke-width="1.5"/>
+
+  <!-- Стрелка -->
+  <path d="M378 168h44" stroke="#2f6fb0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M416 160l10 8-10 8" fill="none" stroke="#2f6fb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Правая панель: справочники навыка -->
+  <text x="448" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1d3b5c">references/ — 15 справочников</text>
+  <rect x="440" y="62" width="400" height="212" rx="10" fill="#ffffff" stroke="#2f6fb0" stroke-width="1.6"/>
+  <g font-family="Consolas, monospace" font-size="13.5" fill="#33506f">
+    <text x="460" y="88">configuration.md</text>
+    <text x="460" y="110">objects.md</text>
+    <text x="460" y="132">form.md</text>
+    <text x="460" y="154">spreadsheet.md · dcs.md</text>
+    <text x="460" y="176">role.md · subsystem.md</text>
+    <text x="460" y="198">extension.md · xdto.md</text>
+    <text x="460" y="220">epf.md · erf.md · help.md</text>
+    <text x="460" y="242">support-state.md</text>
+    <text x="460" y="264">designer-cli.md · index.md</text>
+  </g>
+
+  <text x="40" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#4a6580">Навык dsh-1c-xml-specs: модель определяет тему и открывает нужный справочник</text>
+  <text x="40" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#7b8fa5">Снимок спецификаций cc-1c-skills (MIT), коммит abc5c3dc · реверс-инжиниринг, не документация вендора</text>
+</svg>

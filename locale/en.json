@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "1C XML formats",
+    "description": "Adds the dsh-1c-xml-specs skill to every session of this profile: a reference for the 1C:Enterprise 8.3 XML dump format. The skill carries fifteen specifications — root configuration, metadata objects, managed forms, spreadsheet documents, data composition schemas, roles and RLS, subsystems and command interface, configuration extensions, XDTO packages, external data processors and reports, embedded help, support state, and the Designer batch mode. The skill activates on its own when a task touches 1C XML sources: the model picks the topic from the reference map, opens the right file, and works from the described format instead of guessing. References are read straight from the package files, so editing them needs no reinstall; disabling the plugin in Plugins removes the skill from the session catalog.",
+    "detail": "docs/DETAIL.md"
+  }
+}

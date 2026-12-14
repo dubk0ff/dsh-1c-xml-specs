@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="1C XML dump format specs">
+  <defs>
+    <mask id="xmlspec-tag-cut">
+      <rect x="0" y="0" width="36" height="36" fill="#fff"/>
+      <rect x="20.6" y="7.4" width="10.4" height="10.4" rx="1.8" fill="#000"/>
+    </mask>
+  </defs>
+  <!-- Подложка-скругление: Plugin Manager рисует тайл без заливки, поэтому
+       иконка несёт собственный фон. Он даёт одинаковый контраст в светлой и
+       тёмной теме и не зависит от цвета тайла. Плитку целиком не заливаем:
+       поля по 1.6 юнита оставляют силуэт, а не квадрат. -->
+  <rect x="1.6" y="1.6" width="32.8" height="32.8" rx="8" fill="#e8f0fb" stroke="#2f6fb0" stroke-width="1.4"/>
+  <g mask="url(#xmlspec-tag-cut)">
+    <!-- Лист выгрузки с уголком -->
+    <path d="M9.6 7.6h9.8l4.6 4.6v16.2a2.4 2.4 0 0 1-2.4 2.4H9.6a2.4 2.4 0 0 1-2.4-2.4V10a2.4 2.4 0 0 1 2.4-2.4Z" fill="#ffffff"/>
+    <path d="M9.6 7.6h9.8l4.6 4.6v16.2a2.4 2.4 0 0 1-2.4 2.4H9.6a2.4 2.4 0 0 1-2.4-2.4V10a2.4 2.4 0 0 1 2.4-2.4Z" fill="none" stroke="#2f6fb0" stroke-width="1.4"/>
+    <path d="M19.4 7.6v4.6h4.6" fill="none" stroke="#2f6fb0" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+  <!-- Строки-элементы XML -->
+  <path d="M10.6 17.4h7.6M10.6 20.6h9.4M10.6 23.8h5.8" stroke="#5b7fa6" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Угловая скобка тега: знак формата -->
+  <circle cx="25.8" cy="12.6" r="5.8" fill="#2f6fb0"/>
+  <path d="M24.3 9.9l-2.6 2.7 2.6 2.7M27.3 9.9l2.6 2.7-2.6 2.7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
