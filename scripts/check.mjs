@@ -105,7 +105,12 @@ check('ровно один каталог навыка', skillDirs.length === 1,
 
 const skillDir = join(skillRoot, skillDirs[0]?.name ?? '')
 const skillFile = join(skillDir, 'SKILL.md')
-const skill = await readFile(skillFile, 'utf8')
+const skillBytes = await readFile(skillFile)
+// BOM в SKILL.md недопустим: провайдер разбирает frontmatter своим узким
+// парсером, который требует, чтобы первая строка была ровно `---`.
+const skillHasBom = skillBytes[0] === 0xEF && skillBytes[1] === 0xBB && skillBytes[2] === 0xBF
+check('SKILL.md без BOM (BOM ломает разбор frontmatter)', !skillHasBom)
+const skill = skillBytes.toString('utf8')
 const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(skill)
 check('SKILL.md начинается с frontmatter', frontmatter !== null)
 
@@ -172,6 +177,59 @@ if (declaredCount !== undefined) {
 // Тело навыка — это инструкции, а не отчёт о прогоне.
 check('SKILL.md не пустой', skill.length > 2000, `${skill.length} символов`)
 check('SKILL.md: LF', !skill.includes('\r\n'))
+
+// Ассет-валидатор: единственная исполняемая часть пакета. Статически проверяем
+// то, что не требует запуска PowerShell: наличие, коды проверок, упоминание в
+// теле навыка и отсутствие CRLF (скрипт читается хостом как текст).
+{
+  const assetRelative = join('skill', 'dsh-1c-xml-specs', 'assets', 'Test-DcsSchema.ps1')
+  const assetPath = join(root, assetRelative)
+  let assetBytes
+  let assetText
+  let assetExists = true
+  try {
+    assetBytes = await readFile(assetPath)
+    assetText = assetBytes.toString('utf8').replace(/^\uFEFF/, '')
+  } catch {
+    assetExists = false
+  }
+  check('ассет Test-DcsSchema.ps1 существует', assetExists, assetRelative)
+
+  if (assetExists) {
+    // BOM обязателен: Windows PowerShell 5.1 без него читает .ps1 в системной
+    // ANSI-кодировке, кириллица превращается в мусор и скрипт не разбирается.
+    // Проверено на 5.1.26100: без BOM — 56 ошибок разбора.
+    const hasBom = assetBytes[0] === 0xEF && assetBytes[1] === 0xBB && assetBytes[2] === 0xBF
+    check('ассет: UTF-8 с BOM (без него PowerShell 5.1 не разбирает кириллицу)', hasBom)
+
+    check('ассет: #Requires -Version 5.1', /^#Requires -Version 5\.1$/m.test(assetText))
+    check('ассет: comment-based help', assetText.includes('.SYNOPSIS'))
+    check('ассет: LF', !assetText.includes('\r\n'))
+    check('ассет: > 8 КБ (все проверки на месте)', assetText.length > 8000, `${assetText.length} символов`)
+    check('ассет: описан JsonPath', /\.PARAMETER JsonPath/.test(assetText))
+
+    // Каждый объявленный код проверки должен встречаться в коде, а не только в
+    // справке: справка расходится с реализацией незаметно.
+    const declared = ['DCS000', 'DCS001', 'DCS002', 'DCS003', 'DCS004', 'DCS005', 'DCS006', 'DCS007', 'DCS008', 'DCS009', 'DCS010']
+    for (const code of declared) {
+      const uses = (assetText.match(new RegExp(`'${code}'`, 'g')) ?? []).length
+      check(`ассет: код ${code} используется в проверке`, uses >= 1, `${uses} раз`)
+    }
+
+    // Тело навыка обязано сообщать модели, где лежит валидатор, иначе ассет
+    // недостижим: провайдер отдаёт только путь к каталогу навыка.
+    check('SKILL.md упоминает assets/Test-DcsSchema.ps1', skill.includes('assets/Test-DcsSchema.ps1'))
+    check('SKILL.md описывает назначение валидатора', /валидатор|автопроверк/i.test(skill))
+
+    // Проверки экранирования должны идти ДО разбора XML: «голый» & делает файл
+    // неразбираемым, и после LoadXml код DCS008 сработать уже не может.
+    const escapeIndex = assetText.indexOf('Test-Escaping -FilePath')
+    const parseIndex = assetText.indexOf('$document.LoadXml($rawText)')
+    check('ассет: экранирование проверяется до разбора XML',
+      escapeIndex >= 0 && parseIndex >= 0 && escapeIndex < parseIndex,
+      `escaping@${escapeIndex}, LoadXml@${parseIndex}`)
+  }
+}
 
 // Провайдер обязан отдавать invocation в обоих методах: реестр читает
 // skill.invocation.modelInvocable без проверки, а подставляет политику только

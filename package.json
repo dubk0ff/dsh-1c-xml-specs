@@ -1,6 +1,6 @@
 {
   "name": "dsh-1c-xml-specs",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Спецификации XML-форматов выгрузки 1С:Предприятие 8.3 как встроенный навык DSH: 15 справочников — конфигурация, объекты метаданных, формы, МXL, СКД, роли, подсистемы, расширения, XDTO, EPF/ERF, состояние поддержки, CLI конфигуратора",
   "type": "module",
@@ -22,7 +22,8 @@
     "check": "node scripts/check.mjs",
     "check:svg": "node scripts/check-svg.mjs",
     "test": "node scripts/test.mjs",
-    "release": "npm run check && npm run check:svg && npm run test"
+    "test:validator": "node scripts/test-validator.mjs",
+    "release": "npm run check && npm run check:svg && npm run test && npm run test:validator"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.1.0"
@@ -40,7 +41,9 @@
     ".gitattributes",
     "scripts/check.mjs",
     "scripts/check-svg.mjs",
-    "scripts/test.mjs"
+    "scripts/test.mjs",
+    "scripts/test-validator.mjs",
+    "tests"
   ],
   "keywords": [
     "dsh",
